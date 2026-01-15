@@ -1,0 +1,13 @@
+Trong bài này, tôi tối ưu các truy vấn Q4, Q8 và Q10 bằng cách tạo index phù hợp.
+
+Tôi tạo index loans(member_id, loan_date) để tăng tốc truy vấn Q10 vì truy vấn
+lọc theo loan_date và nhóm theo member_id.
+
+Index loans(status, due_date) giúp truy vấn Q4 và Q8 lọc nhanh các bản ghi
+theo trạng thái và ngày hạn trả.
+
+Index loan_items(book_id) giúp tăng tốc phép JOIN giữa loan_items và books
+trong các truy vấn thống kê.
+
+Trước khi tạo index, EXPLAIN cho thấy type = ALL và số rows ước lượng lớn.
+Sau khi tạo index, MySQL sử dụng key, rows giảm rõ rệt và type cải thiện.
